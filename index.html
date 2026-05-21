@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SteelPro | Төмөр хийцийн үнэ тооцоолуур</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="SteelPro нүүр хуудас">
+      <span class="brand-mark">SP</span>
+      <span>
+        <strong>SteelPro</strong>
+        <small>Төмөр хийц, угсралт, тооцоо</small>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Цэс нээх" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" aria-label="Үндсэн цэс">
+      <a href="#calculator">Тооцоолуур</a>
+      <a href="#materials">Материал</a>
+      <a href="#work">Хийцүүд</a>
+      <a href="#contact">Захиалга</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" role="img" aria-label="Төмөр хийц угсарч буй барилгын талбай"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Төмөр хийцийн шийдэл</p>
+        <h1 id="hero-title">Ямар төмөр ашиглах, хэдэн төгрөг болохыг хурдан тооцоолно.</h1>
+        <p class="hero-copy">
+          Каркас, саравч, шат, хашаа, хаалга, тавцан, агуулахын төмөр хийцийн материалын жин,
+          хаягдал, будаг, гагнуур, угсралтын ойролцоо үнийг нэг дор гаргана.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#calculator">Үнэ тооцох</a>
+          <a class="button secondary" href="#materials">Төмрийн төрөл харах</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Үндсэн мэдээлэл">
+        <div>
+          <strong>8 төрөл</strong>
+          <span>профиль төмрийн сонголт</span>
+        </div>
+        <div>
+          <strong>кг / м</strong>
+          <span>жин дээр суурилсан тооцоо</span>
+        </div>
+        <div>
+          <strong>Responsive</strong>
+          <span>утас, notebook, PC дээр шууд ажиллана</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="calculator-section" id="calculator" aria-labelledby="calculator-title">
+      <div class="section-heading">
+        <p class="eyebrow">Тооцоолуур</p>
+        <h2 id="calculator-title">Төмөр хийцийн ойролцоо үнэ</h2>
+        <p>Доорх үнэ нь жишиг тооцоо. Зах зээлийн бодит ханш, зураг, хэмжээ, талбайн нөхцөлөөс хамаарч өөрчлөгдөж болно.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <form class="calc-form" id="steelCalculator">
+          <div class="field-group">
+            <label for="structureType">Хийцийн төрөл</label>
+            <select id="structureType" name="structureType">
+              <option value="frame">Каркас</option>
+              <option value="canopy">Саравч</option>
+              <option value="fence">Хашаа</option>
+              <option value="gate">Хаалга</option>
+              <option value="stairs">Шат</option>
+              <option value="platform">Тавцан</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="steelType">Ашиглах төмөр</label>
+            <select id="steelType" name="steelType"></select>
+          </div>
+
+          <div class="calc-note" id="structureHint">
+            Хийцийн төрлөө сонгоход шаардлагатай төмрийн урт автоматаар тооцогдоно.
+          </div>
+
+          <div class="form-grid">
+            <label class="field-group" for="projectLength">
+              Урт (м)
+              <input id="projectLength" name="projectLength" type="number" min="0.1" step="0.1" value="12">
+            </label>
+            <label class="field-group" for="projectWidth">
+              Өргөн (м)
+              <input id="projectWidth" name="projectWidth" type="number" min="0.1" step="0.1" value="6">
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label class="field-group" for="projectHeight">
+              Өндөр (м)
+              <input id="projectHeight" name="projectHeight" type="number" min="0.1" step="0.1" value="3">
+            </label>
+            <label class="field-group" for="spacing">
+              Багана / босоо төмрийн зай (м)
+              <input id="spacing" name="spacing" type="number" min="0.3" step="0.1" value="3">
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label class="field-group" for="extraLength">
+              Нэмэлт төмөр (м)
+              <input id="extraLength" name="extraLength" type="number" min="0" step="0.1" value="0">
+            </label>
+            <label class="field-group" for="waste">
+              Хаягдал (%)
+              <input id="waste" name="waste" type="number" min="0" max="30" step="1" value="7">
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label class="field-group" for="pricePerKg">
+              Төмрийн үнэ (₮/кг)
+              <input id="pricePerKg" name="pricePerKg" type="number" min="1000" step="100" value="4200">
+            </label>
+            <label class="field-group" for="complexity">
+              Ажлын төвөгшил
+              <select id="complexity" name="complexity">
+                <option value="1">Энгийн</option>
+                <option value="1.18">Дунд</option>
+                <option value="1.35">Нарийн хийцтэй</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="option-list" aria-label="Нэмэлт ажил">
+            <label>
+              <input type="checkbox" id="welding" checked>
+              <span>Гагнуур, зүсэлт</span>
+            </label>
+            <label>
+              <input type="checkbox" id="painting" checked>
+              <span>Зэвний эсрэг будаг</span>
+            </label>
+            <label>
+              <input type="checkbox" id="installation">
+              <span>Талбай дээр угсрах</span>
+            </label>
+          </div>
+
+          <button class="button primary" type="submit">Тооцоолох</button>
+        </form>
+
+        <aside class="result-panel" aria-live="polite">
+          <p class="eyebrow">Гарсан дүн</p>
+          <div class="total-price" id="totalPrice">0 ₮</div>
+          <dl class="result-list">
+            <div>
+              <dt>Хаягдалгүй урт</dt>
+              <dd id="baseLength">0 м</dd>
+            </div>
+            <div>
+              <dt>Нийт урт</dt>
+              <dd id="totalLength">0 м</dd>
+            </div>
+            <div>
+              <dt>Нийт жин</dt>
+              <dd id="totalWeight">0 кг</dd>
+            </div>
+            <div>
+              <dt>Материал</dt>
+              <dd id="materialCost">0 ₮</dd>
+            </div>
+            <div>
+              <dt>Ажлын хөлс</dt>
+              <dd id="laborCost">0 ₮</dd>
+            </div>
+          </dl>
+          <div class="recommendation" id="recommendation">
+            Хэмжээгээ оруулаад тооцоолно уу.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section materials" id="materials" aria-labelledby="materials-title">
+      <div class="section-heading">
+        <p class="eyebrow">Материал</p>
+        <h2 id="materials-title">Түгээмэл ашигладаг төмрийн төрөл</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Төрөл</th>
+              <th>Жин</th>
+              <th>Ихэвчлэн ашиглах хийц</th>
+              <th>Зөвлөмж</th>
+            </tr>
+          </thead>
+          <tbody id="materialTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <p class="eyebrow">Хийцүүд</p>
+        <h2 id="work-title">Гүйцэтгэдэг ажлын төрөл</h2>
+      </div>
+      <div class="work-grid">
+        <article>
+          <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80" alt="Төмөр хийцтэй үйлдвэрийн дотор тал">
+          <div>
+            <h3>Үйлдвэр, агуулахын каркас</h3>
+            <p>Баганан хийц, дам нуруу, холбоос, фермийн төмөр хийц.</p>
+          </div>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="Барилгын талбай дээр ажиллаж буй баг">
+          <div>
+            <h3>Саравч, тавцан, шат</h3>
+            <p>Гадна болон дотор зориулалтын бат бөх төмөр хийц.</p>
+          </div>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Гагнуурын ажил хийж буй хүн">
+          <div>
+            <h3>Хашаа, хаалга, хамгаалалт</h3>
+            <p>Профиль труба, лист, булан төмөр ашигласан хийцлэл.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <p class="eyebrow">Захиалга</p>
+        <h2 id="contact-title">Зураг, хэмжээ, байршлаа илгээгээд нарийвчилсан үнэ аваарай.</h2>
+        <p>Тооцоолуурын дүн нь урьдчилсан баримжаа. Бодит үнийг зураг, хэмжилт, материалын ханш, угсралтын нөхцөлөөр баталгаажуулна.</p>
+        <div class="contact-details">
+          <a href="tel:+97677001234">+976 7700-1234</a>
+          <a href="mailto:info@steelpro.mn">info@steelpro.mn</a>
+          <span>Улаанбаатар хот</span>
+        </div>
+      </div>
+      <form class="quote-form" id="quoteForm">
+        <label>
+          Нэр эсвэл байгууллага
+          <input type="text" name="name" placeholder="Жишээ: Бат-Эрдэнэ" required>
+        </label>
+        <label>
+          Утасны дугаар
+          <input type="tel" name="phone" placeholder="+976 ..." required>
+        </label>
+        <label>
+          Хийцийн төрөл
+          <select name="service" required>
+            <option value="">Сонгох</option>
+            <option>Каркас</option>
+            <option>Саравч</option>
+            <option>Хашаа, хаалга</option>
+            <option>Шат, тавцан</option>
+            <option>Бусад төмөр хийц</option>
+          </select>
+        </label>
+        <label>
+          Төслийн товч мэдээлэл
+          <textarea name="message" rows="4" placeholder="Хэмжээ, байршил, ашиглах зориулалт..." required></textarea>
+        </label>
+        <button class="button primary" type="submit">Хүсэлт илгээх</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 SteelPro</span>
+    <span>Төмөр хийцийн тооцоолууртай веб хуудас</span>
+  </footer>
+</body>
+</html>
